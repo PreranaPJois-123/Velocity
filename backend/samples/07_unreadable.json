@@ -1,0 +1,48 @@
+{
+  "title": "Solve 6x + 4 = 28 (smudged)",
+  "description": "One line is smudged \u2014 TIKO must ask instead of guessing.",
+  "tag": "Unclear handwriting",
+  "extraction": {
+    "question_text": "Solve: 6x + 4 = 28",
+    "question_expression": "6x + 4 = 28",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "6x = 28 - 4",
+        "bbox": [
+          181,
+          173,
+          221,
+          422
+        ],
+        "confidence": 0.3,
+        "unclear": true
+      },
+      {
+        "text": "6x = 24",
+        "bbox": [
+          282,
+          185,
+          319,
+          349
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 4",
+        "bbox": [
+          388,
+          170,
+          426,
+          280
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

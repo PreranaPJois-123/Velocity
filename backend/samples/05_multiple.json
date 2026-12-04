@@ -1,0 +1,48 @@
+{
+  "title": "Solve 4x \u2212 7 = 2x + 5",
+  "description": "Two separate mistakes \u2014 TIKO must point at the FIRST one.",
+  "tag": "Two mistakes",
+  "extraction": {
+    "question_text": "Solve: 4x - 7 = 2x + 5",
+    "question_expression": "4x - 7 = 2x + 5",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "4x - 2x = 5 - 7",
+        "bbox": [
+          179,
+          179,
+          218,
+          504
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "2x = -2",
+        "bbox": [
+          284,
+          165,
+          321,
+          324
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 1",
+        "bbox": [
+          392,
+          173,
+          428,
+          286
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

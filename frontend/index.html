@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/tiko.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity — Learn smarter. Think faster. Go further.</title>
+    <meta name="description" content="Velocity is an AI learning companion for CBSE Class 10: find the first broken step in your maths, solve questions three ways, and turn PDFs into Smart Notes." />
+    <script>
+      // apply the saved theme before first paint (no light flash in dark mode)
+      try {
+        var t = localStorage.getItem('velocity-theme') || 'system';
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        if (localStorage.getItem('velocity-reduced-motion') === '1') document.documentElement.classList.add('reduce-motion');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

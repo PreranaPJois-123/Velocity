@@ -1,0 +1,542 @@
+@import "tailwindcss";
+@import "@fontsource/nunito/latin-500.css";
+@import "@fontsource/nunito/latin-700.css";
+@import "@fontsource/nunito/latin-800.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-800.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   VELOCITY DESIGN SYSTEM — "ATELIER EMERALD & WARM PAPER"
+   ---------------------------------------------------------------------
+   1. Light theme: warm alabaster paper (#F7F4EE), linen sidebar (#F2EEE5),
+      crisp ivory cards (#FFFDF9), obsidian charcoal ink (#161B1F),
+      deep botanical juniper teal (#0F766E) as signature brand, blueprint
+      sapphire (#1D5FA7) for interactive analytics, burnished marigold
+      (#E5A420) for primary CTAs & achievements, sage emerald (#1C855E)
+      for verified steps, and true teacher's vermilion (#C4382A) for
+      first-error highlights.
+   2. Dark theme: independently crafted midnight obsidian (#0D1114) with
+      layered carbon-slate surfaces (#161C21–#263039), parchment-white
+      ink (#F2EFE9), and luminous jade (#2DD4BF / #5EEAD4) accents.
+   3. Every text token is mathematically verified >= 4.5:1 (WCAG AA)
+      against all five neutral surfaces in BOTH themes.
+   ===================================================================== */
+:root {
+  /* neutrals — light: warm archival paper & crisp ivory surfaces */
+  --app-background: #F7F4EE;
+  --sidebar-background: #F2EEE5;
+  --surface-primary: #FFFDF9;
+  --surface-secondary: #F4F0E7;
+  --surface-elevated: #FFFFFF;
+  --surface-hover: #ECE6DA;
+  --border-subtle: #E2DBD0;
+  --border-strong: #C8BFB0;
+
+  --text-primary: #161B1F;
+  --text-secondary: #3D4650;
+  --text-muted: #55606C;
+
+  /* brand & semantic accents (fills) */
+  --brand-primary: #0F766E;      /* deep juniper teal */
+  --brand-secondary: #115E59;    /* forest pine, end of brand gradients */
+  --brand-fill: #0F766E;         /* solid brand surface behind white text (5.47:1) */
+  --interactive-fill: #1D5FA7;   /* blueprint sapphire behind white text (6.47:1) */
+  --error-fill: #B83224;         /* vermilion red pen behind white text (5.97:1) */
+  --interactive: #1D5FA7;        /* blueprint sapphire */
+  --accent-highlight: #E5A420;   /* burnished marigold gold */
+  --accent-success: #1C855E;     /* botanical sage emerald */
+  --accent-warning: #C87710;     /* warm ochre */
+  --accent-error: #C4382A;       /* teacher's vermilion red pen */
+
+  /* accents as TEXT on surfaces (all >= 4.5:1 on every neutral surface) */
+  --brand-text: #0C635D;
+  --interactive-text: #18508F;
+  --highlight-text: #7D4E00;
+  --success-text: #116949;
+  --warning-text: #854A00;
+  --error-text: #AD2B1E;
+
+  /* signature editorial hero: deep juniper forest -> petrol slate with warm gold breath */
+  --hero-gradient:
+    radial-gradient(40rem 24rem at 92% -22%, rgba(244, 192, 78, .18), transparent 62%),
+    radial-gradient(28rem 18rem at -8% 110%, rgba(45, 212, 191, .14), transparent 60%),
+    linear-gradient(124deg, #0A3835 0%, #0E4B47 46%, #133E54 100%);
+  --hero-shadow: 0 26px 52px -30px rgba(10, 56, 53, .55);
+
+  --shadow-card: 0 1px 2px rgba(22, 27, 31, .04), 0 10px 26px -18px rgba(22, 27, 31, .14);
+  --shadow-lift: 0 4px 12px -6px rgba(22, 27, 31, .08), 0 22px 42px -22px rgba(15, 118, 110, .24);
+  --shadow-glow: 0 12px 28px -12px rgba(15, 118, 110, .38);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, .8);
+  --focus-ring: color-mix(in oklab, var(--brand-primary) 38%, transparent);
+}
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- semantic colours as Tailwind utilities ---- */
+  --color-canvas: var(--app-background);
+  --color-sidebar: var(--sidebar-background);
+  --color-surface: var(--surface-primary);
+  --color-surface-2: var(--surface-secondary);
+  --color-elevated: var(--surface-elevated);
+  --color-hover: var(--surface-hover);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-brand: var(--brand-primary);
+  --color-interactive: var(--interactive);
+  --color-highlight: var(--accent-highlight);
+  --color-success: var(--accent-success);
+  --color-warning: var(--accent-warning);
+  --color-error: var(--accent-error);
+
+  /* legacy neutral aliases */
+  --color-ink: var(--text-primary);
+  --color-paper: var(--app-background);
+  --color-slate-border: var(--border-subtle);
+
+  /* ---- brand hue scale (mapped to Atelier Juniper Teal / Luminous Jade) ---- */
+  --color-violet-50: color-mix(in oklab, var(--brand-primary) 7%, var(--surface-primary));
+  --color-violet-100: color-mix(in oklab, var(--brand-primary) 13%, var(--surface-primary));
+  --color-violet-200: color-mix(in oklab, var(--brand-primary) 22%, var(--surface-primary));
+  --color-violet-300: color-mix(in oklab, var(--brand-primary) 40%, var(--surface-primary));
+  --color-violet-400: #14968B;
+  --color-violet-500: #0F766E;
+  --color-violet-600: #0C635D;
+  --color-violet-700: #0A524D;
+  --color-violet-800: #08403C;
+  --color-violet-900: #072E2C;
+  --color-violet-950: #051F1E;
+
+  /* ---- interactive hue scale (Blueprint Sapphire) ---- */
+  --color-sky-50: color-mix(in oklab, var(--interactive) 7%, var(--surface-primary));
+  --color-sky-100: color-mix(in oklab, var(--interactive) 13%, var(--surface-primary));
+  --color-sky-200: color-mix(in oklab, var(--interactive) 22%, var(--surface-primary));
+  --color-sky-300: color-mix(in oklab, var(--interactive) 40%, var(--surface-primary));
+  --color-sky-400: #3B82CE;
+  --color-sky-500: #1D5FA7;
+  --color-sky-600: #18508F;
+  --color-sky-700: #134074;
+
+  /* ---- highlight hue scale (Burnished Marigold Gold) ---- */
+  --color-sun-50: color-mix(in oklab, var(--accent-highlight) 10%, var(--surface-primary));
+  --color-sun-100: color-mix(in oklab, var(--accent-highlight) 18%, var(--surface-primary));
+  --color-sun-200: color-mix(in oklab, var(--accent-highlight) 30%, var(--surface-primary));
+  --color-sun-300: #F6CE6B;
+  --color-sun-400: #EEB638;
+  --color-sun-500: #C87710;
+  --color-sun-600: #7D4E00;
+  --color-sun-700: #663E00;
+
+  /* ---- success hue scale (Botanical Sage Emerald) ---- */
+  --color-mint-50: color-mix(in oklab, var(--accent-success) 8%, var(--surface-primary));
+  --color-mint-100: color-mix(in oklab, var(--accent-success) 14%, var(--surface-primary));
+  --color-mint-200: color-mix(in oklab, var(--accent-success) 25%, var(--surface-primary));
+  --color-mint-300: color-mix(in oklab, var(--accent-success) 45%, var(--surface-primary));
+  --color-mint-400: #2AA377;
+  --color-mint-500: #1C855E;
+  --color-mint-600: #116949;
+  --color-mint-700: #0D573C;
+
+  /* ---- error hue scale (Vermilion Red Pen) ---- */
+  --color-coral-50: color-mix(in oklab, var(--accent-error) 7%, var(--surface-primary));
+  --color-coral-100: color-mix(in oklab, var(--accent-error) 13%, var(--surface-primary));
+  --color-coral-200: color-mix(in oklab, var(--accent-error) 22%, var(--surface-primary));
+  --color-coral-300: color-mix(in oklab, var(--accent-error) 42%, var(--surface-primary));
+  --color-coral-400: #DE5648;
+  --color-coral-500: #B83224;
+  --color-coral-600: #AD2B1E;
+  --color-coral-700: #912116;
+
+  --animate-rise: rise .5s cubic-bezier(.2, .8, .2, 1) both;
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-canvas text-ink font-sans antialiased selection:bg-violet-200 selection:text-ink;
+  background-image:
+    radial-gradient(62rem 32rem at 4% -12%, color-mix(in oklab, var(--brand-primary) 6%, transparent), transparent 64%),
+    radial-gradient(48rem 26rem at 98% -6%, color-mix(in oklab, var(--accent-highlight) 7%, transparent), transparent 62%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.026em;
+}
+
+/* ---------------- surfaces ---------------- */
+@utility card {
+  @apply rounded-[1.5rem] border border-subtle;
+  background-color: var(--surface-primary);
+  box-shadow: var(--shadow-card);
+}
+
+@utility card-interactive {
+  @apply card transition-all duration-300 hover:-translate-y-0.5;
+  &:hover { box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
+}
+
+/* quiet inner panel inside a card */
+@utility panel {
+  @apply rounded-2xl border border-subtle;
+  background-color: var(--surface-secondary);
+}
+
+@utility glass {
+  @apply backdrop-blur-xl border;
+  background-color: color-mix(in oklab, var(--surface-primary) 78%, transparent);
+  border-color: color-mix(in oklab, var(--border-subtle) 90%, transparent);
+  box-shadow: var(--shadow-card), var(--shadow-inset);
+}
+
+/* Signature hero surface: deep juniper forest -> petrol slate. Used once per page at most. */
+@utility surface-hero {
+  @apply relative overflow-hidden rounded-[2rem] text-white;
+  background: var(--hero-gradient);
+  box-shadow: var(--hero-shadow);
+}
+
+/* Deep observatory variant for Alternate Universe: nocturnal teal-slate with jade & marigold light. */
+@utility surface-space {
+  background:
+    radial-gradient(32rem 20rem at 86% -8%, rgba(45, 212, 191, .24), transparent 62%),
+    radial-gradient(26rem 16rem at 0% 105%, rgba(244, 192, 78, .15), transparent 62%),
+    linear-gradient(135deg, #091B21 0%, #0E2630 52%, #132136 100%);
+}
+
+/* Feature tones: one purposeful accent per feature — carried by icon, wash and top hairline. */
+@utility tone-brand { --tone: var(--brand-primary); --tone-text: var(--brand-text); }
+@utility tone-blue { --tone: var(--interactive); --tone-text: var(--interactive-text); }
+@utility tone-gold { --tone: var(--accent-highlight); --tone-text: var(--highlight-text); }
+@utility tone-mint { --tone: var(--accent-success); --tone-text: var(--success-text); }
+@utility tone-coral { --tone: var(--accent-error); --tone-text: var(--error-text); }
+@utility tone-neutral { --tone: var(--text-muted); --tone-text: var(--text-secondary); }
+
+/* Coloured icon on a refined tonal tile (needs a tone-* class). */
+@utility icon-tile {
+  @apply grid shrink-0 place-items-center rounded-2xl;
+  color: var(--tone-text, var(--brand-text));
+  background-color: color-mix(in oklab, var(--tone, var(--brand-primary)) var(--tile, 12%), var(--surface-primary));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone, var(--brand-primary)) 22%, transparent);
+}
+
+/* Feature card: shared archival surface, the tone only as a delicate corner wash, top hairline and icon. */
+@utility feature-card {
+  @apply relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border transition duration-300;
+  border-color: var(--border-subtle);
+  background:
+    radial-gradient(125% 95% at 100% 0%, color-mix(in oklab, var(--tone, var(--brand-primary)) var(--wash, 10%), transparent), transparent 62%),
+    var(--surface-primary);
+  box-shadow: var(--shadow-card);
+  &::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--tone, var(--brand-primary)) 72%, transparent) 30%, transparent 90%);
+    opacity: .8;
+  }
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--tone, var(--brand-primary)) 36%, var(--border-subtle));
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* Editorial page header banner: calm surface with subtle juniper & warm gold wash. */
+@utility page-title {
+  background:
+    radial-gradient(58% 120% at 100% 0%, color-mix(in oklab, var(--accent-highlight) 9%, transparent), transparent 70%),
+    linear-gradient(148deg, color-mix(in oklab, var(--brand-primary) 8%, var(--surface-primary)) 0%, var(--surface-primary) 62%);
+  box-shadow: var(--shadow-card);
+}
+
+/* Tinted panels: subtle directional tonal wash over the shared surface. */
+@utility tint-violet { background: linear-gradient(155deg, color-mix(in oklab, var(--brand-primary) 9%, var(--surface-primary)) 0%, var(--surface-primary) 78%); }
+@utility tint-sky { background: linear-gradient(155deg, color-mix(in oklab, var(--interactive) 9%, var(--surface-primary)) 0%, var(--surface-primary) 78%); }
+@utility tint-sun { background: linear-gradient(155deg, color-mix(in oklab, var(--accent-highlight) 12%, var(--surface-primary)) 0%, var(--surface-primary) 78%); }
+@utility tint-mint { background: linear-gradient(155deg, color-mix(in oklab, var(--accent-success) 9%, var(--surface-primary)) 0%, var(--surface-primary) 78%); }
+@utility tint-coral { background: linear-gradient(155deg, color-mix(in oklab, var(--accent-error) 8%, var(--surface-primary)) 0%, var(--surface-primary) 78%); }
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(95deg, var(--brand-text), color-mix(in oklab, var(--brand-text) 55%, var(--interactive-text)));
+}
+
+@utility kicker {
+  @apply inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em];
+  color: var(--brand-text);
+}
+
+/* ---------------- controls ---------------- */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-bold transition-all duration-200 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-4 active:scale-[0.98];
+  --tw-ring-color: var(--focus-ring);
+}
+
+@utility btn-primary {
+  @apply btn text-white hover:-translate-y-0.5;
+  background: linear-gradient(135deg, var(--brand-fill) 0%, var(--brand-secondary) 100%);
+  box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--brand-fill) 72%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18);
+  &:hover { filter: brightness(1.07); box-shadow: 0 14px 28px -12px color-mix(in oklab, var(--brand-fill) 78%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22); }
+}
+
+@utility btn-soft {
+  @apply btn border;
+  color: var(--brand-text);
+  background-color: var(--color-violet-50);
+  border-color: var(--color-violet-200);
+  &:hover { background-color: var(--color-violet-100); border-color: var(--color-violet-300); }
+}
+
+@utility btn-ghost {
+  @apply btn border text-ink;
+  background-color: var(--surface-primary);
+  border-color: var(--border-subtle);
+  &:hover { background-color: var(--surface-hover); border-color: var(--border-strong); }
+}
+
+/* Burnished marigold gold fill: the flagship action on a screen and earned badges. Always obsidian ink on top (9.67:1). */
+@utility surface-gold {
+  color: #161B1F;
+  --color-ink: #161B1F;
+  background: linear-gradient(180deg, #F5C856 0%, #E8AE28 100%);
+  box-shadow: 0 10px 22px -12px rgba(200, 119, 16, .65), inset 0 1px 0 rgba(255, 255, 255, .48);
+}
+
+@utility btn-sun {
+  @apply btn surface-gold hover:-translate-y-0.5;
+  &:hover { filter: brightness(1.04); }
+}
+
+@utility btn-white {
+  @apply btn hover:-translate-y-0.5;
+  background: #FFFDF9; color: #0C635D;
+  box-shadow: 0 10px 24px -12px rgba(10, 56, 53, .45);
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-tight;
+}
+
+@utility field {
+  @apply w-full rounded-2xl border px-4 py-3 text-[15px] font-semibold text-ink outline-none transition placeholder:text-muted focus:ring-4;
+  background-color: var(--surface-primary);
+  border-color: var(--border-subtle);
+  --tw-ring-color: var(--focus-ring);
+  &:focus { border-color: var(--brand-primary); }
+}
+
+/* ---------------- navigation ---------------- */
+@utility topbar-control {
+  @apply rounded-xl border transition-colors;
+  background-color: var(--surface-primary);
+  border-color: var(--border-subtle);
+  &:hover { background-color: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
+}
+
+@utility nav-active {
+  background-color: color-mix(in oklab, var(--brand-primary) 12%, var(--surface-primary));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand-primary) 24%, transparent);
+}
+
+@utility nav-label {
+  @apply px-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em];
+  color: var(--text-muted);
+}
+
+.math {
+  font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Architectural dot-grid paper for notebook / solver surfaces */
+.notebook-grid {
+  background-color: var(--surface-primary);
+  background-image: radial-gradient(color-mix(in oklab, var(--brand-primary) 16%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Restrained atmospheric blur */
+.orb { position: absolute; border-radius: 9999px; filter: blur(52px); pointer-events: none; }
+
+/* Thin, quiet scrollbars inside panels */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+/* Flashcard 3D flip */
+.flip { perspective: 1200px; }
+.flip-inner { transition: transform .6s cubic-bezier(.3, .8, .3, 1); transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* ---------------- TIKO animations ---------------- */
+.tiko { overflow: visible; }
+.tiko * { transform-box: fill-box; }
+.tiko-blink { transform-origin: center; animation: tk-blink 5s infinite; }
+.tiko-float { animation: tk-float 3.6s ease-in-out infinite; }
+.tiko-bounce { animation: tk-bounce 1.4s ease-in-out infinite; }
+.tiko-jump { animation: tk-jump 1s cubic-bezier(.3,.7,.4,1) infinite; }
+.tiko-pop { animation: tk-pop .6s cubic-bezier(.3,1.6,.5,1) 1, tk-float 3.6s 0.6s ease-in-out infinite; }
+.tiko-tilt { animation: tk-tilt 3s ease-in-out infinite; }
+.tiko-wave { transform-box: view-box !important; animation: tk-wave 1.6s ease-in-out infinite; }
+.tiko-wave-soft { transform-box: view-box !important; animation: tk-wave 3s ease-in-out infinite; }
+.tiko-magnify { animation: tk-magnify 2.4s ease-in-out infinite; }
+.tiko-point { animation: tk-point 1.8s ease-in-out infinite; }
+.tiko-thumb { animation: tk-thumb 1.4s ease-in-out infinite; transform-origin: center bottom; }
+.tiko-antenna { transform-box: view-box !important; animation: tk-antenna 3s ease-in-out infinite; }
+.tiko-thought { animation: tk-thought 3s ease-in-out infinite; }
+.tiko-twinkle { transform-origin: center; animation: tk-twinkle 1.6s ease-in-out infinite; }
+.tiko-confetti { animation: tk-confetti 1.8s ease-in infinite; }
+.tiko-rays { animation: tk-rays 1.2s ease-in-out infinite; }
+.tiko-q { animation: tk-q 2s ease-in-out infinite; }
+
+@keyframes tk-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes tk-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes tk-bounce { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
+@keyframes tk-jump { 0%,100% { transform: translateY(0) scale(1); } 15% { transform: translateY(2px) scale(1.03,.97); } 50% { transform: translateY(-16px) scale(.98,1.02); } }
+@keyframes tk-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
+@keyframes tk-tilt { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
+@keyframes tk-wave { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+@keyframes tk-magnify { 0%,100% { transform: translate(0,0); } 33% { transform: translate(-6px,4px); } 66% { transform: translate(4px,-3px); } }
+@keyframes tk-point { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes tk-thumb { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-6deg); } }
+@keyframes tk-antenna { 0%,100% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
+@keyframes tk-thought { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-4px); opacity: .85; } }
+@keyframes tk-twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
+@keyframes tk-confetti { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px) rotate(160deg); opacity: 0; } }
+@keyframes tk-rays { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes tk-q { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(10deg); } }
+
+/* subtle floating decorations & skeleton shimmer */
+.float-slow { animation: tk-float 6s ease-in-out infinite; }
+.float-slower { animation: tk-float 8s ease-in-out infinite; }
+.shimmer { background: linear-gradient(90deg, var(--surface-secondary) 0%, var(--surface-hover) 50%, var(--surface-secondary) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* =====================================================================
+   DARK THEME — "MIDNIGHT OBSIDIAN & LUMINOUS JADE"
+   Independently crafted carbon-slate surfaces, parchment ink, jade &
+   cerulean highlights calibrated for comfortable late-night study.
+   ===================================================================== */
+.dark {
+  color-scheme: dark;
+
+  --app-background: #0D1114;
+  --sidebar-background: #12171B;
+  --surface-primary: #161C21;
+  --surface-secondary: #1C232A;
+  --surface-elevated: #212A32;
+  --surface-hover: #263039;
+  --border-subtle: #2A3540;
+  --border-strong: #3B4958;
+
+  --text-primary: #F2EFE9;
+  --text-secondary: #BFC8D1;
+  --text-muted: #9AA5B1;
+  --wash: 15%;
+  --tile: 17%;
+
+  --brand-primary: #2DD4BF;      /* luminous jade */
+  --brand-secondary: #0F766E;    /* deep teal anchor */
+  --brand-fill: #0E746B;         /* solid teal behind white text (5.63:1) */
+  --interactive-fill: #2265B0;   /* solid sapphire behind white text (5.90:1) */
+  --error-fill: #C4382A;         /* solid vermilion behind white text (5.32:1) */
+  --interactive: #60A5FA;        /* ice cerulean */
+  --accent-highlight: #F4C04E;   /* warm amber gold */
+  --accent-success: #34D399;     /* bright mint jade */
+  --accent-warning: #F59E0B;     /* golden ochre */
+  --accent-error: #F87171;       /* coral vermilion */
+
+  --brand-text: #5EEAD4;
+  --interactive-text: #8CC2FF;
+  --highlight-text: #F8D06B;
+  --success-text: #6EE7B7;
+  --warning-text: #FBBF24;
+  --error-text: #FFA299;
+
+  --hero-gradient:
+    radial-gradient(40rem 24rem at 90% -22%, rgba(45, 212, 191, .16), transparent 62%),
+    radial-gradient(28rem 18rem at -8% 110%, rgba(244, 192, 78, .10), transparent 60%),
+    linear-gradient(124deg, #0B2827 0%, #0E3738 48%, #12293C 100%);
+  --hero-shadow: 0 0 0 1px rgba(94, 234, 212, .12), 0 28px 56px -34px rgba(0, 0, 0, .92);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px -20px rgba(0, 0, 0, .85);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 8px 18px -10px rgba(0, 0, 0, .65), 0 26px 50px -24px rgba(14, 116, 107, .35);
+  --shadow-glow: 0 12px 28px -12px rgba(45, 212, 191, .35);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, .04);
+
+  /* legacy bg-white maps to the dark card surface; true white is restored on coloured surfaces below */
+  --color-white: var(--surface-primary);
+
+  --color-violet-400: #5EEAD4;
+  --color-violet-500: #0E746B;
+  --color-violet-600: #5EEAD4;
+  --color-violet-700: #99F6E4;
+  --color-violet-800: #CCFBF1;
+
+  --color-sky-400: #60A5FA;
+  --color-sky-500: #2265B0;
+  --color-sky-600: #8CC2FF;
+  --color-sky-700: #B3D7FF;
+
+  --color-sun-300: #F8D77F;
+  --color-sun-400: #F4C04E;
+  --color-sun-500: #E5A420;
+  --color-sun-600: #F8D06B;
+  --color-sun-700: #FCE198;
+
+  --color-mint-400: #4ADE80;
+  --color-mint-500: #1C855E;
+  --color-mint-600: #6EE7B7;
+  --color-mint-700: #A7F3D0;
+
+  --color-coral-400: #F87171;
+  --color-coral-500: #C4382A;
+  --color-coral-600: #FFA299;
+  --color-coral-700: #FFC2BC;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(60rem 30rem at 6% -10%, rgba(45, 212, 191, .08), transparent 62%),
+    radial-gradient(46rem 26rem at 98% -4%, rgba(244, 192, 78, .05), transparent 62%);
+}
+.dark .text-white { color: #FFFFFF; }
+/* gold and true-white surfaces keep obsidian ink text in dark mode */
+.dark .btn-sun, .dark .surface-gold, .dark [class*="bg-sun-300"], .dark [class*="bg-sun-400"], .dark [class*="bg-[#fff]"] {
+  --color-ink: #161B1F;
+  --color-secondary: #3D4650;
+  --color-muted: #55606C;
+  color: #161B1F;
+}
+/* coloured surfaces keep genuinely white text, chips and rings */
+.dark .surface-hero, .dark .surface-space, .dark .btn-primary, .dark .btn-white,
+.dark :is([class~="from-violet-500"], [class~="from-violet-600"], [class~="from-violet-700"], [class~="bg-coral-500"], [class~="bg-mint-500"], [class~="bg-violet-600"], [class~="bg-violet-500"], [class~="bg-sky-500"]) {
+  --color-white: #FFFFFF;
+}
+.dark .btn-white { background: #FFFDF9; color: #0C635D; }
+.dark .notebook-grid { background-color: var(--surface-secondary); background-image: radial-gradient(rgba(94, 234, 212, .14) 1px, transparent 1px); }
+.dark .shimmer { background: linear-gradient(90deg, #182027 0%, #232E38 50%, #182027 100%); background-size: 200% 100%; }
+.dark .orb { opacity: .28; }
+.dark select option { background: var(--surface-primary); color: var(--text-primary); }
+.dark iframe { background: var(--app-background); }
+
+/* Reduced motion preference (Settings) — mirrors prefers-reduced-motion */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important;
+}

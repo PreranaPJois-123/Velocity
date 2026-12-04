@@ -1,0 +1,132 @@
+{
+ "questions_attempted": 0,
+ "mistakes_found": 0,
+ "mistakes_corrected": 0,
+ "concepts_mastered": 0,
+ "concepts_practising": 0,
+ "chapters_practised": 0,
+ "chapters": [],
+ "xp": 0,
+ "level": 1,
+ "level_progress": 0,
+ "streak": 0,
+ "weekly": [
+  {
+   "day": "Sat",
+   "date": "2026-11-28",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Sun",
+   "date": "2026-11-29",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Mon",
+   "date": "2026-11-30",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Tue",
+   "date": "2026-12-01",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Wed",
+   "date": "2026-12-02",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Thu",
+   "date": "2026-12-03",
+   "questions": 0,
+   "corrected": 0
+  },
+  {
+   "day": "Fri",
+   "date": "2026-12-04",
+   "questions": 0,
+   "corrected": 0
+  }
+ ],
+ "profile": [],
+ "badges": [
+  {
+   "id": "first_case",
+   "name": "First Detective Case",
+   "description": "Analysed your first notebook",
+   "icon": "search",
+   "earned": false
+  },
+  {
+   "id": "perfect_correction",
+   "name": "Perfect Correction",
+   "description": "Fixed a mistake after just one clue",
+   "icon": "sparkles",
+   "earned": false
+  },
+  {
+   "id": "never_give_up",
+   "name": "Never Give Up",
+   "description": "Kept trying after two wrong attempts \u2014 and got it",
+   "icon": "heart",
+   "earned": false
+  },
+  {
+   "id": "trap_dodger",
+   "name": "Trap Dodger",
+   "description": "Passed a misconception trap on the first go",
+   "icon": "shield",
+   "earned": false
+  },
+  {
+   "id": "comeback",
+   "name": "Comeback Kid",
+   "description": "Fell for a trap, then beat the next one",
+   "icon": "rotate",
+   "earned": false
+  },
+  {
+   "id": "mistake_master",
+   "name": "Mistake Master",
+   "description": "Corrected 3 mistakes",
+   "icon": "award",
+   "earned": false
+  },
+  {
+   "id": "algebra_explorer",
+   "name": "Algebra Explorer",
+   "description": "Met 3 different kinds of mistakes",
+   "icon": "compass",
+   "earned": false
+  },
+  {
+   "id": "concept_champion",
+   "name": "Concept Champion",
+   "description": "Mastered 3 different concepts",
+   "icon": "trophy",
+   "earned": false
+  },
+  {
+   "id": "clean_sheet",
+   "name": "Clean Sheet",
+   "description": "Submitted a fully correct solution",
+   "icon": "check",
+   "earned": false
+  },
+  {
+   "id": "polyglot",
+   "name": "Language Explorer",
+   "description": "Learned in a language other than English",
+   "icon": "languages",
+   "earned": false
+  }
+ ],
+ "recent": [],
+ "recommended": null
+}

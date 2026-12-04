@@ -1,0 +1,18 @@
+{
+ "user": {
+  "id": 2,
+  "email": "asha.rao@example.com",
+  "full_name": "Asha Rao",
+  "language": "en",
+  "onboarded": true,
+  "created": 1796326111.766585,
+  "prefs": {
+   "theme": "system",
+   "solver_mode": "steps",
+   "detail": "standard",
+   "hint_size": "normal",
+   "reduced_motion": false
+  },
+  "is_admin": false
+ }
+}

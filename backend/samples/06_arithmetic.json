@@ -1,0 +1,37 @@
+{
+  "title": "Solve x + 8 = 21",
+  "description": "Right method, wrong subtraction.",
+  "tag": "Calculation slip",
+  "extraction": {
+    "question_text": "Solve: x + 8 = 21",
+    "question_expression": "x + 8 = 21",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "x = 21 - 8",
+        "bbox": [
+          174,
+          183,
+          214,
+          428
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 12",
+        "bbox": [
+          283,
+          168,
+          320,
+          313
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

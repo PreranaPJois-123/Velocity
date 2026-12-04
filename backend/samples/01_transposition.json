@@ -1,0 +1,48 @@
+{
+  "title": "Solve 2x + 5 = 15",
+  "description": "A sign slip when moving +5 across the equals sign. Used for the Student A / B demo.",
+  "tag": "Moving terms",
+  "extraction": {
+    "question_text": "Solve: 2x + 5 = 15",
+    "question_expression": "2x + 5 = 15",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "2x = 15 + 5",
+        "bbox": [
+          181,
+          166,
+          220,
+          423
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "2x = 20",
+        "bbox": [
+          282,
+          171,
+          319,
+          336
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 10",
+        "bbox": [
+          388,
+          175,
+          424,
+          314
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

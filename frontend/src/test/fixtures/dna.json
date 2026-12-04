@@ -1,0 +1,114 @@
+{
+ "sessions": 0,
+ "mistakes": 0,
+ "strands": [
+  {
+   "id": "signs",
+   "name": "Signs & negatives",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "transposition",
+   "name": "Moving terms (transposition)",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "distribution",
+   "name": "Brackets & identities",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "factorisation",
+   "name": "Factorisation",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "formula",
+   "name": "Formula & method choice",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "arithmetic",
+   "name": "Arithmetic",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  },
+  {
+   "id": "simplification",
+   "name": "Simplification",
+   "occurrences": 0,
+   "corrected": 0,
+   "fix_rate": null,
+   "state": "not_seen",
+   "misconceptions": []
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-10-12",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-10-19",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-10-26",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-11-02",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-11-09",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-11-16",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-11-23",
+   "found": 0,
+   "corrected": 0
+  },
+  {
+   "week": "2026-11-30",
+   "found": 0,
+   "corrected": 0
+  }
+ ],
+ "recurring": [],
+ "insights": [],
+ "recommended": null
+}

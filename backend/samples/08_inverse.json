@@ -1,0 +1,37 @@
+{
+  "title": "Solve 3x = 12",
+  "description": "Subtracting 3 instead of dividing by 3.",
+  "tag": "Inverse operations",
+  "extraction": {
+    "question_text": "Solve: 3x = 12",
+    "question_expression": "3x = 12",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "x = 12 - 3",
+        "bbox": [
+          176,
+          181,
+          216,
+          423
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 9",
+        "bbox": [
+          281,
+          175,
+          318,
+          299
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

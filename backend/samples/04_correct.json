@@ -1,0 +1,48 @@
+{
+  "title": "Solve 5x \u2212 3 = 12",
+  "description": "A fully correct solution \u2014 TIKO should celebrate, not invent a mistake.",
+  "tag": "All correct",
+  "extraction": {
+    "question_text": "Solve: 5x - 3 = 12",
+    "question_expression": "5x - 3 = 12",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "5x = 12 + 3",
+        "bbox": [
+          176,
+          181,
+          216,
+          451
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "5x = 15",
+        "bbox": [
+          281,
+          174,
+          321,
+          343
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 3",
+        "bbox": [
+          381,
+          165,
+          418,
+          292
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

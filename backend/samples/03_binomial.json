@@ -1,0 +1,37 @@
+{
+  "title": "Simplify (x + 3)\u00b2 \u2212 x\u00b2",
+  "description": "(a + b)\u00b2 written as a\u00b2 + b\u00b2 \u2014 the 2ab term is missing.",
+  "tag": "Identities",
+  "extraction": {
+    "question_text": "Simplify: (x + 3)^2 - x^2",
+    "question_expression": "(x + 3)^2 - x^2",
+    "problem_type": "simplify",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "= x^2 + 9 - x^2",
+        "bbox": [
+          178,
+          168,
+          215,
+          436
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "= 9",
+        "bbox": [
+          287,
+          164,
+          324,
+          236
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}

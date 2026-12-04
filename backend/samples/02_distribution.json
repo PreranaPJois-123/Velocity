@@ -1,0 +1,48 @@
+{
+  "title": "Solve 3(x + 2) = 21",
+  "description": "The 3 multiplies only the x inside the bracket.",
+  "tag": "Brackets",
+  "extraction": {
+    "question_text": "Solve: 3(x + 2) = 21",
+    "question_expression": "3(x + 2) = 21",
+    "problem_type": "solve",
+    "variable": "x",
+    "steps": [
+      {
+        "text": "3x + 2 = 21",
+        "bbox": [
+          174,
+          180,
+          214,
+          455
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "3x = 19",
+        "bbox": [
+          276,
+          165,
+          316,
+          336
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      },
+      {
+        "text": "x = 19/3",
+        "bbox": [
+          375,
+          175,
+          418,
+          359
+        ],
+        "confidence": 0.97,
+        "unclear": false
+      }
+    ],
+    "readable": true,
+    "notes": "Demo sample: transcription from the answer key."
+  }
+}
